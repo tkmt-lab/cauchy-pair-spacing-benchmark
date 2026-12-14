@@ -1,0 +1,24 @@
+{
+  "cff-version": "1.2.0",
+  "message": "Please cite this dataset version and the original publications when using their results.",
+  "type": "dataset",
+  "title": "A spacing benchmark for a pair of Cauchy windows",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "family-names": "Takimoto",
+      "given-names": "Tatsuhiko",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Cauchy mixture",
+    "location Fisher information",
+    "minimax design",
+    "rational bounds",
+    "benchmark"
+  ],
+  "date-released": "2026-12-16",
+  "repository-code": "https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark"
+}

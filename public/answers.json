@@ -1,0 +1,885 @@
+{
+  "format": 1,
+  "answers": [
+    {
+      "id": "MODEL-SCORE",
+      "result": {
+        "location_at_merger": {
+          "kind": "exact",
+          "value": "1/2",
+          "unit": "tau^-2"
+        },
+        "mass_at_merger": {
+          "kind": "exact",
+          "value": "0",
+          "unit": "1"
+        },
+        "physical_scale": "I[g]=I(d,p)/τ²",
+        "center_distance": "2τd"
+      }
+    },
+    {
+      "id": "MODEL-FORM",
+      "result": {
+        "k": "4p(1−p)",
+        "v": "sqrt(1+kd²)−1",
+        "R": "v(v+2)",
+        "J": "1/2−kv[R+k(4v+7)]/[2(v+2)(R+k)²]",
+        "stationary_polynomial": "7k²+(8k²−10k)v+(2k²−31k)v²−(25k+4)v³−(6k+4)v⁴−v⁵=0; k=24/25"
+      }
+    },
+    {
+      "id": "MODEL-BOX",
+      "result": {
+        "d": {
+          "kind": "interval",
+          "lo": "963718403/1000000000",
+          "hi": "240929601/250000000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "distance": {
+          "kind": "interval",
+          "lo": "963718403/500000000",
+          "hi": "240929601/125000000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "V": {
+          "kind": "interval",
+          "lo": "299713927/1000000000",
+          "hi": "37464241/125000000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau^-2"
+        },
+        "interior_stationary_count": 1,
+        "strict_one_sided_maxima": [
+          "0",
+          "2"
+        ],
+        "argmax_positive": [
+          "2/5",
+          "3/5"
+        ],
+        "argmax_merger": {
+          "kind": "interval",
+          "lo": "2/5",
+          "hi": "3/5",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        },
+        "argmin_d": [
+          "d*"
+        ]
+      }
+    },
+    {
+      "id": "MODEL-ORDER",
+      "result": {
+        "same_value": true,
+        "attaining_pairs": [
+          [
+            "d*",
+            "2/5"
+          ],
+          [
+            "d*",
+            "3/5"
+          ]
+        ],
+        "equal_only_value": "min_d I(d,1/2) < V"
+      }
+    },
+    {
+      "id": "MODEL-DISTANCE",
+      "result": {
+        "I_d0": {
+          "kind": "exact",
+          "value": "1/2",
+          "unit": "tau^-2"
+        },
+        "I_d1": {
+          "kind": "exact",
+          "value": "3/10",
+          "unit": "tau^-2"
+        },
+        "I_d2": {
+          "kind": "exact",
+          "value": "763/2000",
+          "unit": "tau^-2"
+        }
+      }
+    },
+    {
+      "id": "ORDER-SQUARE",
+      "result": {
+        "min_max": {
+          "kind": "exact",
+          "value": "1/4",
+          "unit": "1"
+        },
+        "max_min": {
+          "kind": "exact",
+          "value": "0",
+          "unit": "1"
+        }
+      }
+    },
+    {
+      "id": "BAND-DESIGN",
+      "result": {
+        "d": {
+          "kind": "interval",
+          "lo": "60187550299/62500000000",
+          "hi": "964517858051/1000000000000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "abs_slope": {
+          "kind": "upper_bound",
+          "value": "2217609/25000000",
+          "unit": "tau/q"
+        },
+        "abs_secant": {
+          "kind": "upper_bound",
+          "value": "2217609/25000000",
+          "unit": "tau/q"
+        },
+        "smooth": "C¹ on closed band, inward one-sided derivative at each endpoint",
+        "monotonic": "strictly decreasing",
+        "stationary_count": 1,
+        "boundary_maxima": [
+          "0",
+          "2"
+        ],
+        "argmax_positive": [
+          "q",
+          "1−q"
+        ],
+        "argmax_merger": "[q,1−q]",
+        "saddle_pairs": [
+          [
+            "d*(q)",
+            "q"
+          ],
+          [
+            "d*(q)",
+            "1−q"
+          ]
+        ],
+        "equal_only": "At p=1/2 the value at each positive d, the minimum and its half-spacing are all strictly smaller."
+      }
+    },
+    {
+      "id": "BAND-PURE",
+      "result": {
+        "value": {
+          "kind": "exact",
+          "value": "1/2",
+          "unit": "tau^-2"
+        },
+        "optimal_d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        }
+      }
+    },
+    {
+      "id": "SHIFT-DESIGN",
+      "result": {
+        "positive_d_winners": {
+          "s_negative": [
+            "2/5+s"
+          ],
+          "s_zero": [
+            "2/5",
+            "3/5"
+          ],
+          "s_positive": [
+            "3/5+s"
+          ]
+        },
+        "merger": "[2/5+s,3/5+s]",
+        "stationary_count": 1,
+        "boundary_maxima": [
+          "0",
+          "2"
+        ],
+        "k": "1−(1/5+2|s|)²",
+        "symmetrized_positive_s": "[2/5−s,3/5+s] preserves M and d*",
+        "extra_winner": "2/5−s",
+        "finite_integral_shifts": [
+          "-1/50",
+          "0",
+          "1/50"
+        ],
+        "mirror_weight": "1−p"
+      }
+    },
+    {
+      "id": "SHIFT-CUSP",
+      "result": {
+        "V_left": {
+          "kind": "interval",
+          "lo": "-5772066399/40000000000",
+          "hi": "-72150829987/500000000000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau^-2/s"
+        },
+        "V_right": {
+          "kind": "interval",
+          "lo": "72150829987/500000000000",
+          "hi": "5772066399/40000000000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau^-2/s"
+        },
+        "d_left": {
+          "kind": "interval",
+          "lo": "-37910557361/500000000000",
+          "hi": "-75821114721/1000000000000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau/s"
+        },
+        "d_right": {
+          "kind": "interval",
+          "lo": "75821114721/1000000000000",
+          "hi": "37910557361/500000000000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau/s"
+        },
+        "even": true,
+        "differentiable_at_zero": false
+      }
+    },
+    {
+      "id": "WIDTH-SECTIONS",
+      "result": {
+        "d": {
+          "kind": "interval",
+          "lo": "48173334202633/50000000000000",
+          "hi": "963466684052661/1000000000000000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "V": {
+          "kind": "interval",
+          "lo": "30199621311911/100000000000000",
+          "hi": "3774952663989/12500000000000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau^-2"
+        },
+        "delta_positive_merger": {
+          "kind": "interval",
+          "lo": "-800179227/200000000000",
+          "hi": "-2000448067/500000000000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau^-2"
+        },
+        "delta_negative_merger": {
+          "kind": "interval",
+          "lo": "2000448067/500000000000",
+          "hi": "800179227/200000000000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau^-2"
+        },
+        "positive_winner": [
+          "2/5"
+        ],
+        "negative_winner": [
+          "3/5"
+        ],
+        "interior_count_per_branch": 1,
+        "boundary_maxima": [
+          "0",
+          "2"
+        ],
+        "switches": 0
+      }
+    },
+    {
+      "id": "WIDTH-CLASS",
+      "result": {
+        "weight_cases": {
+          "positive_epsilon": [
+            "2/5"
+          ],
+          "negative_epsilon": [
+            "3/5"
+          ],
+          "equal_width_positive_d": [
+            "2/5",
+            "3/5"
+          ],
+          "equal_width_merger": {
+            "kind": "interval",
+            "lo": "2/5",
+            "hi": "3/5",
+            "closed": [
+              true,
+              true
+            ],
+            "unit": "1"
+          }
+        },
+        "reflection": "Iε(d,p)=I₋ε(d,1−p)",
+        "strict_convex_except": "ε=0 and d=0",
+        "extended_quotient_sign": "negative, Δ=Iε(d,3/5)−Iε(d,2/5)",
+        "origin": "stationary strict global maximum",
+        "right_end": "strict one-sided maximum",
+        "interior_count": 1,
+        "interior_extremum": "strict global minimum"
+      }
+    },
+    {
+      "id": "WIDTH-RANGE",
+      "result": {
+        "D_outer": {
+          "kind": "interval",
+          "lo": "963423/1000000",
+          "hi": "481881/500000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "V_outer": {
+          "kind": "interval",
+          "lo": "299706241/1000000000",
+          "hi": "37750483/125000000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau^-2"
+        },
+        "D_range": {
+          "endpoints": [
+            "D(1/100)",
+            "D(0)"
+          ],
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "V_range": {
+          "endpoints": [
+            "V(0)",
+            "V(1/100)"
+          ],
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau^-2"
+        },
+        "max_D_min_V": [
+          "0"
+        ],
+        "min_D_max_V": [
+          "-1/100",
+          "1/100"
+        ],
+        "D_monotonic_abs": "strictly decreasing",
+        "V_monotonic_abs": "strictly increasing",
+        "D_slope_signs": [
+          "positive on left",
+          "negative on right"
+        ],
+        "V_slope_signs": [
+          "negative on left",
+          "positive on right"
+        ],
+        "D_outer_one_sided_slope_nonzero": true
+      }
+    },
+    {
+      "id": "WIDTH-FIVE",
+      "result": {
+        "rows": [
+          {
+            "epsilon": "-1/100",
+            "d": {
+              "kind": "rounded",
+              "display": "0.963466684052660",
+              "unit": "tau",
+              "places": 15
+            },
+            "V": {
+              "kind": "rounded",
+              "display": "0.301996213119116",
+              "unit": "tau^-2",
+              "places": 15
+            }
+          },
+          {
+            "epsilon": "-1/200",
+            "d": {
+              "kind": "rounded",
+              "display": "0.963609181116882",
+              "unit": "tau",
+              "places": 15
+            },
+            "V": {
+              "kind": "rounded",
+              "display": "0.300825405490327",
+              "unit": "tau^-2",
+              "places": 15
+            }
+          },
+          {
+            "epsilon": "0",
+            "d": {
+              "kind": "rounded",
+              "display": "0.963718403495212",
+              "unit": "tau",
+              "places": 15
+            },
+            "V": {
+              "kind": "rounded",
+              "display": "0.299713927986784",
+              "unit": "tau^-2",
+              "places": 15
+            }
+          },
+          {
+            "epsilon": "1/200",
+            "d": {
+              "kind": "rounded",
+              "display": "0.963609181116882",
+              "unit": "tau",
+              "places": 15
+            },
+            "V": {
+              "kind": "rounded",
+              "display": "0.300825405490327",
+              "unit": "tau^-2",
+              "places": 15
+            }
+          },
+          {
+            "epsilon": "1/100",
+            "d": {
+              "kind": "rounded",
+              "display": "0.963466684052660",
+              "unit": "tau",
+              "places": 15
+            },
+            "V": {
+              "kind": "rounded",
+              "display": "0.301996213119116",
+              "unit": "tau^-2",
+              "places": 15
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "WIDTH-MASS",
+      "result": {
+        "mass": {
+          "kind": "exact",
+          "value": "1",
+          "unit": "1"
+        },
+        "missing_mass": "1−p+p/(1+ε)",
+        "positive_edge_examples": [
+          {
+            "p": "2/5",
+            "mass": {
+              "kind": "exact",
+              "value": "503/505",
+              "unit": "1"
+            }
+          },
+          {
+            "p": "3/5",
+            "mass": {
+              "kind": "exact",
+              "value": "502/505",
+              "unit": "1"
+            }
+          }
+        ],
+        "reflected_weight": "1−p"
+      }
+    },
+    {
+      "id": "EQUAL-EXCESS",
+      "result": {
+        "d0": {
+          "kind": "interval",
+          "lo": "963718403495212049/1000000000000000000",
+          "hi": "19274368069904241/20000000000000000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "worst_loss": {
+          "kind": "interval",
+          "lo": "571293787437/40000000000000000000",
+          "hi": "7141172342963/500000000000000000000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau^-2"
+        },
+        "zero_epsilon": [
+          "0"
+        ],
+        "maximal_epsilon": [
+          "-1/100",
+          "1/100"
+        ],
+        "excess": "G(ε)=M(d₀,ε)−min_{0≤d≤2} M(d,ε)。G(0)=0、0<|ε|≤1/100 では G(ε)>0。worst_loss は両帯端 ε=±1/100 だけで達する正の最大値 W_{1/100}(d₀) の閉包囲。実時間の情報差は τ⁻² 倍。"
+      }
+    },
+    {
+      "id": "COMMON-ROOT",
+      "result": {
+        "equal_loss_interval": {
+          "endpoints": [
+            "D(h)",
+            "d₀"
+          ],
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "equal_loss_root_count": 1,
+        "minimizer_location": {
+          "endpoints": [
+            "D(h)",
+            "d₀"
+          ],
+          "closed": [
+            false,
+            false
+          ],
+          "unit": "tau"
+        },
+        "global_minimizers": [
+          "d_h"
+        ],
+        "domain": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        }
+      }
+    },
+    {
+      "id": "COMMON-LOSS",
+      "result": {
+        "c": {
+          "kind": "interval",
+          "lo": "9635925536690822032573495521102809978247/10000000000000000000000000000000000000000",
+          "hi": "9635925536690822032573495521102809978249/10000000000000000000000000000000000000000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "R": {
+          "kind": "interval",
+          "lo": "14286397124076552159291/4000000000000000000000000000000",
+          "hi": "44644991012739225568093/12500000000000000000000000000000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau^-2"
+        },
+        "attaining_epsilon_p": [
+          [
+            "-1/100",
+            "3/5"
+          ],
+          [
+            "0",
+            "2/5"
+          ],
+          [
+            "0",
+            "3/5"
+          ],
+          [
+            "1/100",
+            "2/5"
+          ]
+        ],
+        "witness_relation": "d_cmp<c=d_{1/100}",
+        "witness_larger_loss": "L(d_cmp,0)>L(d_cmp,+1/100)=L(d_cmp,−1/100)",
+        "improvement_ratio": {
+          "kind": "interval",
+          "lo": "2500709/10000000",
+          "hi": "250071/1000000",
+          "closed": [
+            false,
+            false
+          ],
+          "unit": "1"
+        },
+        "d_cmp": {
+          "kind": "exact",
+          "value": "9635925536690822032573/10000000000000000000000",
+          "unit": "tau"
+        },
+        "witness_scope": "h=1/100。旧記号 q は上界を与える比較半間隔 d_cmp（実時間では τ d_cmp）。§3 の q は重み区間の下端。損失 L の実時間換算は τ⁻² 倍。"
+      }
+    },
+    {
+      "id": "SMALL-RADIUS",
+      "result": {
+        "R_leading": {
+          "kind": "interval",
+          "lo": "38654282973/2000000000000000",
+          "hi": "96635707433/5000000000000000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau^-2"
+        },
+        "signed_shift_leading": {
+          "kind": "interval",
+          "lo": "-92583272634471/10000000000000000",
+          "hi": "-9258327263447/1000000000000000",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "R_remainder": {
+          "quantity": "|R(h)−(κγ²/8)h²|",
+          "coefficient": {
+            "kind": "upper_bound",
+            "value": "1/400",
+            "unit": "tau^-2"
+          },
+          "power_of_h": 3
+        },
+        "shift_remainder": {
+          "quantity": "|d_h−d₀−(γ/2)h|",
+          "coefficient": {
+            "kind": "upper_bound",
+            "value": "9/25",
+            "unit": "tau"
+          },
+          "power_of_h": 2
+        },
+        "coefficients": "γ=a=D′(0+)<0、κ=H=F_dd(d₀,0)>0。t=|ε|, F(d,t)=I_t(d,2/5)。R_leading は R(h) の h² 係数 κγ²/8=Ha²/8、signed_shift_leading は d_h−d₀ の h 係数 γ/2=a/2。h は無次元。損失係数は τ⁻²、変位係数は τ を掛けて実時間に換算する。",
+        "validity": "0<h≤10⁻⁵。L(d,0)=L(d,h) の解は [D(h),d₀] で唯一、その内点 d_h が [0,2] の唯一の最適半間隔。"
+      }
+    },
+    {
+      "id": "ZERO-RADIUS",
+      "result": {
+        "R": {
+          "kind": "exact",
+          "value": "0",
+          "unit": "tau^-2"
+        },
+        "optimal_d": [
+          "d₀"
+        ]
+      }
+    },
+    {
+      "id": "RADIUS-PAIRS",
+      "result": {
+        "pairs": [
+          {
+            "h": "1/100",
+            "half_h": "1/200",
+            "shift_ratio": {
+              "kind": "rounded",
+              "display": "2.30457029",
+              "unit": "1",
+              "places": 8
+            },
+            "loss_ratio": {
+              "kind": "rounded",
+              "display": "5.31142442",
+              "unit": "1",
+              "places": 8
+            }
+          },
+          {
+            "h": "1/200",
+            "half_h": "1/400",
+            "shift_ratio": {
+              "kind": "rounded",
+              "display": "2.16485016",
+              "unit": "1",
+              "places": 8
+            },
+            "loss_ratio": {
+              "kind": "rounded",
+              "display": "4.68671461",
+              "unit": "1",
+              "places": 8
+            }
+          },
+          {
+            "h": "1/400",
+            "half_h": "1/800",
+            "shift_ratio": {
+              "kind": "rounded",
+              "display": "2.08597424",
+              "unit": "1",
+              "places": 8
+            },
+            "loss_ratio": {
+              "kind": "rounded",
+              "display": "4.35134593",
+              "unit": "1",
+              "places": 8
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "POSITION-CONVEXITY",
+      "result": {
+        "component_I": {
+          "kind": "exact",
+          "value": "1/2",
+          "unit": "tau^-2"
+        },
+        "jensen_fisher_gap": "D=1/2−I(d,p)",
+        "design_relation": "V=1/2−max_d min_p D",
+        "equality_interior_weight": "d=0",
+        "extra_steps": "For all maximizers use strictness and reflection. For the unique optimal d compare the endpoint branch on [0,2]."
+      }
+    },
+    {
+      "id": "FIXED-WINDOW",
+      "result": {
+        "single_chirality": "−I[g]/(48π)",
+        "total": "−I[g]/(24π)",
+        "guaranteed": "−V₀(𝒫)/(24πτ²), V₀(𝒫)=min_{0≤d≤2} max_{p∈𝒫} I₀(d,p)",
+        "merged_total": "−1/(48πτ²)",
+        "approximating_sequence": "∀ fixed g, choose a sequence adapted to g; take left/right products for the same g.",
+        "weight_interval": "𝒫（式 (2.2), (9.3)、旧記号 W）= [2/5,3/5] または [q,1−q]。後者の q∈[39/100,41/100] は無次元の重み下端。",
+        "physical_information": "等幅の固定窓 g では共通移動の I[g]=τ⁻² I₀(d,p)。d=0 では I[g]=1/(2τ²)、重み p の情報は 0。位置情報・両状態下限・保証値の単位は τ⁻²。"
+      }
+    },
+    {
+      "id": "MIRROR-WINDOW",
+      "result": {
+        "I_g": {
+          "kind": "exact",
+          "value": "3/10",
+          "unit": "tau^-2"
+        },
+        "I_h": {
+          "kind": "exact",
+          "value": "3/10",
+          "unit": "tau^-2"
+        },
+        "origin_score_g": {
+          "kind": "exact",
+          "value": "-1/5",
+          "unit": "tau^-1"
+        },
+        "origin_score_h": {
+          "kind": "exact",
+          "value": "1/5",
+          "unit": "tau^-1"
+        },
+        "residual_at_origin": {
+          "kind": "exact",
+          "value": "2/5",
+          "unit": "tau^-1"
+        },
+        "score_gap_lower": {
+          "coefficient": {
+            "kind": "exact",
+            "value": "28/125",
+            "unit": "tau^-1"
+          },
+          "relation": "≥",
+          "t": {
+            "kind": "interval",
+            "lo": "-1/2",
+            "hi": "1/2",
+            "closed": [
+              true,
+              true
+            ],
+            "unit": "tau"
+          }
+        },
+        "one_sided_excess_lower": {
+          "numerator": "4·(28/125)²",
+          "denominator": "13·48·π²",
+          "relation": "≥",
+          "cutoff": "R≥1/2",
+          "unit": "tau^-2"
+        }
+      }
+    }
+  ]
+}

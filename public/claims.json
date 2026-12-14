@@ -1,0 +1,999 @@
+{
+  "format": 1,
+  "model": {
+    "window": "L_a(x)=a/[π(x²+a²)], f(x)=p L_(1+ε)(x−d)+(1−p)L_(1−ε)(x+d), g(t)=f(t/τ)/τ",
+    "observable": "Iε(d,p)=∫(∂x f)²/f dx; I[g]=Iε/τ²",
+    "scale": "τ>0 は基準の半値半幅。d は τ 単位の半間隔で、中心間距離は 2τd。p は右窓の質量。",
+    "design": "M(d,ε)=max_p Iε(d,p); D(ε)=argmin_d M(d,ε) の唯一の元; V(ε)=min_d M(d,ε); d₀=D(0); L(d,ε)=M(d,ε)−V(ε); W_h(d)=max_|ε|≤h L(d,ε); R(h)=min_d W_h(d)",
+    "units": {
+      "1": "無次元",
+      "tau": "実長は値×τ",
+      "tau^-2": "実時間での情報・同幅超過は値×τ⁻²",
+      "tau^-1": "実時間の対数微分は値×τ⁻¹",
+      "tau/q": "基準半値半幅 τ / 無次元下端 q",
+      "tau/s": "基準半値半幅 τ / 無次元シフト s",
+      "tau^-2/s": "τ⁻² / 無次元シフト s"
+    },
+    "bounds": "lo, hi は既約有理数。closed の左・右が各端の包含を表す。rounded は有限計算の表示桁。式内の記号は本文の該当節に従う。",
+    "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。"
+  },
+  "claims": [
+    {
+      "id": "MODEL-SCORE",
+      "section": "§2 (2.1)–(2.3)",
+      "inputs": {
+        "epsilon": "0",
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "p": {
+          "kind": "interval",
+          "lo": "2/5",
+          "hi": "3/5",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        }
+      },
+      "quantifiers": "各(τ,d,p)で窓を固定し、共通移動または右重みだけを微分する。",
+      "claim": "合流時の二種類の情報と、実時間への倍率を求める。",
+      "excludes": "不等幅合流への単窓の式の適用。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "入口は同じ問題に関係する表の数値を再計算する。ここで述べる全域の分類・等号条件の証明は該当節を読む。",
+      "outputs": [
+        "location_at_merger",
+        "mass_at_merger",
+        "physical_scale",
+        "center_distance"
+      ]
+    },
+    {
+      "id": "MODEL-FORM",
+      "section": "§3 (3.1)–(3.4)",
+      "inputs": {
+        "epsilon": "0",
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "p": {
+          "kind": "interval",
+          "lo": "2/5",
+          "hi": "3/5",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        }
+      },
+      "quantifiers": "固定した(d,p)の共通位置情報を積分してから両端重みの枝を比較する。",
+      "claim": "等幅での閉式と両端枝の停留根を記述する。",
+      "excludes": "指定した Cauchy 密度、設計域・重み域の外。",
+      "command": "python3 -B reader/entry.py reader --tree . --out ../reader-out",
+      "reproduces": "式(3.3)を有理点で二分して停留根を囲い、半間隔・距離・情報の包囲を照合する。唯一根の証明は§3の係数符号を併読する。",
+      "outputs": [
+        "k",
+        "v",
+        "R",
+        "J",
+        "stationary_polynomial"
+      ]
+    },
+    {
+      "id": "MODEL-BOX",
+      "section": "§3、表1",
+      "inputs": {
+        "epsilon": "0",
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "p": {
+          "kind": "interval",
+          "lo": "2/5",
+          "hi": "3/5",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        }
+      },
+      "quantifiers": "幅を固定し、各dでpを最大化した後にdで最小化する。",
+      "claim": "等幅の全最大化重み、内点停留点の数、唯一の大域最適点・距離・値を求める。",
+      "excludes": "指定した Cauchy 密度、設計域・重み域の外。",
+      "command": "python3 -B reader/entry.py reader --tree . --out ../reader-out",
+      "reproduces": "式(3.3)を有理点で二分して停留根を囲い、半間隔・距離・情報の包囲を照合する。唯一根の証明は§3の係数符号を併読する。",
+      "outputs": [
+        "d",
+        "distance",
+        "V",
+        "interior_stationary_count",
+        "strict_one_sided_maxima",
+        "argmax_positive",
+        "argmax_merger",
+        "argmin_d"
+      ]
+    },
+    {
+      "id": "MODEL-ORDER",
+      "section": "§3",
+      "inputs": {
+        "epsilon": "0",
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "p": {
+          "kind": "interval",
+          "lo": "2/5",
+          "hi": "3/5",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        }
+      },
+      "quantifiers": "min_d max_p I と max_p min_d I の値・達成組を比較する。",
+      "claim": "両順序の値と達成組が一致する。等重みだけで設計すると値が厳密に下がる。",
+      "excludes": "同じ終値からの量化順の識別。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "入口は同じ問題に関係する表の数値を再計算する。ここで述べる全域の分類・等号条件の証明は該当節を読む。",
+      "outputs": [
+        "same_value",
+        "attaining_pairs",
+        "equal_only_value"
+      ]
+    },
+    {
+      "id": "MODEL-DISTANCE",
+      "section": "§3、表1、§6",
+      "inputs": {
+        "epsilon": "0",
+        "d": [
+          "0",
+          "1",
+          "2"
+        ],
+        "p": {
+          "kind": "interval",
+          "lo": "2/5",
+          "hi": "3/5",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        }
+      },
+      "quantifiers": "固定した長さの解釈ごとに、両端の重みで情報を評価する。",
+      "claim": "長さ2を半間隔または中心間距離と読んだ場合と合流時の値を求める。",
+      "excludes": "指定した Cauchy 密度、設計域・重み域の外。",
+      "command": "python3 -B reader/entry.py reader --tree . --out ../reader-out",
+      "reproduces": "閉式への有理代入で d=0,1,2 の値を再計算する。入力長を中心間距離として読む場合は d=1 の値を選ぶ。",
+      "outputs": [
+        "I_d0",
+        "I_d1",
+        "I_d2"
+      ]
+    },
+    {
+      "id": "ORDER-SQUARE",
+      "section": "§3",
+      "inputs": {
+        "epsilon": "0",
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "p": {
+          "kind": "interval",
+          "lo": "2/5",
+          "hi": "3/5",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        },
+        "loss": "(d/2−(5p−2))²"
+      },
+      "quantifiers": "同じ長方形で min_d max_p と max_p min_d を取る。",
+      "claim": "二乗損失による対照で設計順序を区別する。",
+      "excludes": "この補助損失の値を Fisher 情報へ移すこと。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "この入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "outputs": [
+        "min_max",
+        "max_min"
+      ]
+    },
+    {
+      "id": "BAND-DESIGN",
+      "section": "§3、表1",
+      "inputs": {
+        "epsilon": "0",
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "q": {
+          "kind": "interval",
+          "lo": "39/100",
+          "hi": "41/100",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        },
+        "p": "q ≤ p ≤ 1−q"
+      },
+      "quantifiers": "各qについて、dを先に決めて区間内のpによる最悪値に備える。逆順も比較する。",
+      "claim": "対称帯の最適点・全達成組・一様な箱・設計枝の滑らかさと感度上界を求める。",
+      "excludes": "帯外への感度上界の延長。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "表1の固定入力から対応する有理値・外向き丸めを復元する。連続域での符号・一意性の証明は本文にある。",
+      "outputs": [
+        "d",
+        "abs_slope",
+        "abs_secant",
+        "smooth",
+        "monotonic",
+        "stationary_count",
+        "boundary_maxima",
+        "argmax_positive",
+        "argmax_merger",
+        "saddle_pairs",
+        "equal_only"
+      ]
+    },
+    {
+      "id": "BAND-PURE",
+      "section": "§3",
+      "inputs": {
+        "epsilon": "0",
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "q": "0",
+        "p": "0 ≤ p ≤ 1"
+      },
+      "quantifiers": "幅を固定し、各dでpを最大化した後にdで最小化する。",
+      "claim": "純粋窓も許すときの最適半間隔集合と最悪値を求める。",
+      "excludes": "帯内の一意性の適用。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "この入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "outputs": [
+        "value",
+        "optimal_d"
+      ]
+    },
+    {
+      "id": "SHIFT-DESIGN",
+      "section": "§4",
+      "inputs": {
+        "epsilon": "0",
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "s": {
+          "kind": "interval",
+          "lo": "-1/50",
+          "hi": "1/50",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        },
+        "p": "2/5+s ≤ p ≤ 3/5+s"
+      },
+      "quantifiers": "各sについて各dで平行移動した区間内のpを最大化し、その後にdで最小化する。",
+      "claim": "全最悪重み、最適半間隔の一意性、対称化した場合に変わる達成重みを求める。",
+      "excludes": "区間を対称化した際のラベル付き達成集合の同一視。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "入口は同じ問題に関係する表の数値を再計算する。ここで述べる全域の分類・等号条件の証明は該当節を読む。",
+      "outputs": [
+        "positive_d_winners",
+        "merger",
+        "stationary_count",
+        "boundary_maxima",
+        "k",
+        "symmetrized_positive_s",
+        "extra_winner",
+        "finite_integral_shifts",
+        "mirror_weight"
+      ]
+    },
+    {
+      "id": "SHIFT-CUSP",
+      "section": "§4、表1",
+      "inputs": {
+        "epsilon": "0",
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "s": {
+          "kind": "interval",
+          "lo": "-1/50",
+          "hi": "1/50",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        },
+        "p": "2/5+s ≤ p ≤ 3/5+s"
+      },
+      "quantifiers": "sごとに再最適化してからs=0へ両側から近づく。",
+      "claim": "最適値と最適半間隔は連続な偶関数で、中央で左右微分の符号が変わる。",
+      "excludes": "重み区間の長さを変えるパラメータqの微分。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "表1の固定入力から対応する有理値・外向き丸めを復元する。連続域での符号・一意性の証明は本文にある。",
+      "outputs": [
+        "V_left",
+        "V_right",
+        "d_left",
+        "d_right",
+        "even",
+        "differentiable_at_zero"
+      ]
+    },
+    {
+      "id": "WIDTH-SECTIONS",
+      "section": "§5、表1",
+      "inputs": {
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "p": {
+          "kind": "interval",
+          "lo": "2/5",
+          "hi": "3/5",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        },
+        "epsilon": [
+          "-1/100",
+          "1/100"
+        ]
+      },
+      "quantifiers": "幅を固定し、各dでpを最大化した後にdで最小化する。",
+      "claim": "二断面の全半間隔での勝者と両端枝の停留点を分類し、共通最適半間隔・最適値・合流端点差を囲う。",
+      "excludes": "同心と等幅を同一視すること。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "表1の固定入力から対応する有理値・外向き丸めを復元する。連続域での符号・一意性の証明は本文にある。",
+      "outputs": [
+        "d",
+        "V",
+        "delta_positive_merger",
+        "delta_negative_merger",
+        "positive_winner",
+        "negative_winner",
+        "interior_count_per_branch",
+        "boundary_maxima",
+        "switches"
+      ]
+    },
+    {
+      "id": "WIDTH-CLASS",
+      "section": "§5–6",
+      "inputs": {
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "p": {
+          "kind": "interval",
+          "lo": "2/5",
+          "hi": "3/5",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        },
+        "epsilon": {
+          "kind": "interval",
+          "lo": "-1/100",
+          "hi": "1/100",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        }
+      },
+      "quantifiers": "各ε,dでpを最大化する。次に各固定端点重みの枝をd全域で比較する。",
+      "claim": "最大化重みを四場合に分け、交換の等号条件と Δ/ε の符号、両端枝の全停留点を分類する。",
+      "excludes": "指定した Cauchy 密度、設計域・重み域の外。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "入口は同じ問題に関係する表の数値を再計算する。ここで述べる全域の分類・等号条件の証明は該当節を読む。",
+      "outputs": [
+        "weight_cases",
+        "reflection",
+        "strict_convex_except",
+        "extended_quotient_sign",
+        "origin",
+        "right_end",
+        "interior_count",
+        "interior_extremum"
+      ]
+    },
+    {
+      "id": "WIDTH-RANGE",
+      "section": "§6、表1",
+      "inputs": {
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "p": {
+          "kind": "interval",
+          "lo": "2/5",
+          "hi": "3/5",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        },
+        "epsilon": {
+          "kind": "interval",
+          "lo": "-1/100",
+          "hi": "1/100",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        }
+      },
+      "quantifiers": "幅を固定し、各dでpを最大化した後にdで最小化する。その後 ε を動かして D,V の値域と端の達成幅を調べる。",
+      "claim": "全帯の有理外箱を与え、真の値域端の達成幅・単調性・中央の角を区別する。",
+      "excludes": "有理外箱の端点が真の極値に等しいという解釈。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "表1の固定入力から対応する有理値・外向き丸めを復元する。連続域での符号・一意性の証明は本文にある。",
+      "outputs": [
+        "D_outer",
+        "V_outer",
+        "D_range",
+        "V_range",
+        "max_D_min_V",
+        "min_D_max_V",
+        "D_monotonic_abs",
+        "V_monotonic_abs",
+        "D_slope_signs",
+        "V_slope_signs",
+        "D_outer_one_sided_slope_nonzero"
+      ]
+    },
+    {
+      "id": "WIDTH-FIVE",
+      "section": "§6 表2",
+      "inputs": {
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "p": {
+          "kind": "interval",
+          "lo": "2/5",
+          "hi": "3/5",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        },
+        "epsilon": [
+          "-1/100",
+          "-1/200",
+          "0",
+          "1/200",
+          "1/100"
+        ]
+      },
+      "quantifiers": "幅を固定し、各dでpを最大化した後にdで最小化する。",
+      "claim": "五つの幅で求積による最小候補・最悪値を小数15桁に丸める。",
+      "excludes": "丸め値を真の根や厳密な区間端と扱うこと。五断面だけからの全域証明。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "numbers.tsv では保存した五断面の求積値を15桁へ丸める。sections.tsv では同じ五幅・両端重みの停留候補・境界を二精度で再求積する。幅の連続帯や根の一意性の証明は§§5,6を読む。",
+      "outputs": [
+        "rows"
+      ]
+    },
+    {
+      "id": "WIDTH-MASS",
+      "section": "§5–6",
+      "inputs": {
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "p": [
+          "2/5",
+          "3/5"
+        ],
+        "epsilon": [
+          "-1/100",
+          "0",
+          "1/100"
+        ]
+      },
+      "quantifiers": "幅・右質量を固定してから窓の面積を積分し、右分子の幅因子を除いた入力とも比較する。",
+      "claim": "中央・両端幅の有理候補と両境界の検算で、質量のずれと交換時の重みラベルを区別する。",
+      "excludes": "任意の非正規化密度への設計結果の適用。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "この入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "outputs": [
+        "mass",
+        "missing_mass",
+        "positive_edge_examples",
+        "reflected_weight"
+      ]
+    },
+    {
+      "id": "EQUAL-EXCESS",
+      "section": "§7 第1項",
+      "inputs": {
+        "d": "d₀ = D(0)",
+        "p": {
+          "kind": "interval",
+          "lo": "2/5",
+          "hi": "3/5",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        },
+        "epsilon": "−h ≤ ε ≤ h",
+        "h": "1/100"
+      },
+      "quantifiers": "厳密な d₀=D(0) を固定する。G(ε)=M(d₀,ε)−min_{0≤d≤2} M(d,ε) の両項は同じ符号付き幅 ε で評価し、最後に G を幅で最大化する。",
+      "claim": "等幅最適半間隔とその最大超過の有理包囲、零点・最大点の全幅集合を求める。",
+      "excludes": "生の情報を幅で最大化する固定設計。丸めたd₀での等号。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "この入口は設問・正解の ID、型、最大超過の値域と入力指紋を検査する。連続帯の達成集合と数値包囲の証明は該当節を読む。",
+      "outputs": [
+        "d0",
+        "worst_loss",
+        "zero_epsilon",
+        "maximal_epsilon",
+        "excess"
+      ]
+    },
+    {
+      "id": "COMMON-ROOT",
+      "section": "§7 第2項",
+      "inputs": {
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "p": {
+          "kind": "interval",
+          "lo": "2/5",
+          "hi": "3/5",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        },
+        "epsilon": "−h ≤ ε ≤ h",
+        "h": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "1/100",
+          "closed": [
+            false,
+            true
+          ],
+          "unit": "1"
+        }
+      },
+      "quantifiers": "各正半径で min_d max_|ε|≤h [M(d,ε)−V(ε)] を解く。",
+      "claim": "等損失根が一意な区間と、そこにある唯一の全域最適半間隔を区別する。",
+      "excludes": "[0,2] 上の等損失根の一意性。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "この入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "outputs": [
+        "equal_loss_interval",
+        "equal_loss_root_count",
+        "minimizer_location",
+        "global_minimizers",
+        "domain"
+      ]
+    },
+    {
+      "id": "COMMON-LOSS",
+      "section": "§7 第2項",
+      "inputs": {
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "p": {
+          "kind": "interval",
+          "lo": "2/5",
+          "hi": "3/5",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        },
+        "epsilon": "−h ≤ ε ≤ h",
+        "h": "1/100",
+        "upper_witness_q": "9635925536690822032573/10000000000000000000000"
+      },
+      "quantifiers": "同幅超過を幅について最大化してから共通半間隔を最小化する。",
+      "claim": "h=1/100 で最適半間隔 c、最小最大損失および全達成対を求める。上界証人の半間隔 d_cmp（入力 upper_witness_q、旧記号 q、τ 単位）を c と比較し、その中央損失と帯端損失を比べる。§3 の q は無次元の重み下端である。",
+      "excludes": "近似設計での三幅同率。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "この入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "outputs": [
+        "c",
+        "R",
+        "attaining_epsilon_p",
+        "witness_relation",
+        "witness_larger_loss",
+        "improvement_ratio",
+        "d_cmp",
+        "witness_scope"
+      ]
+    },
+    {
+      "id": "SMALL-RADIUS",
+      "section": "§7 第3項",
+      "inputs": {
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "p": {
+          "kind": "interval",
+          "lo": "2/5",
+          "hi": "3/5",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        },
+        "epsilon": "−h ≤ ε ≤ h",
+        "h": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "1/100000",
+          "closed": [
+            false,
+            true
+          ],
+          "unit": "1"
+        },
+        "a": "γ（旧 a）=D′(0+)。t=|ε| として幅別最適半間隔 D(t) を t で右微分する。",
+        "H": "κ（旧 H）=F_dd(d₀,0)=∂d² M(d₀,0)。F(d,t)=I_t(d,2/5)。"
+      },
+      "quantifiers": "半径ごとに同幅超過の最小最大設計を解き、h→0+ で剰余を一様に評価する。",
+      "claim": "0<h≤10⁻⁵ で R(h) の二次係数 κγ²/8（旧 Ha²/8）、符号付き変位 d_h−d₀ の一次係数 γ/2（旧 a/2）と各剰余を求める。停留式から γ<0、κ>0 が従う。等損失点が一意な区間を示す。",
+      "excludes": "大半径や特定設計での局所損失自体への剰余保証の流用。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "この入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "outputs": [
+        "R_leading",
+        "signed_shift_leading",
+        "R_remainder",
+        "shift_remainder",
+        "coefficients",
+        "validity"
+      ]
+    },
+    {
+      "id": "ZERO-RADIUS",
+      "section": "§7 第3項",
+      "inputs": {
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "p": {
+          "kind": "interval",
+          "lo": "2/5",
+          "hi": "3/5",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        },
+        "epsilon": "0",
+        "h": "0"
+      },
+      "quantifiers": "幅集合を{0}にしてから共通設計を最小化する。",
+      "claim": "半径零での損失と最適半間隔集合を求める。",
+      "excludes": "零半径を分母に含む比。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "この入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "outputs": [
+        "R",
+        "optimal_d"
+      ]
+    },
+    {
+      "id": "RADIUS-PAIRS",
+      "section": "§7 表3",
+      "inputs": {
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "p": {
+          "kind": "interval",
+          "lo": "2/5",
+          "hi": "3/5",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        },
+        "epsilon": "−h ≤ ε ≤ h",
+        "h": [
+          "1/100",
+          "1/200",
+          "1/400"
+        ],
+        "denominator_radius": "h/2"
+      },
+      "quantifiers": "各半径とその半分で別々に再最適化し、絶対変位と最小最大損失の大半径側を分子に取る。",
+      "claim": "指定三対の二つの比を小数8桁に丸める。",
+      "excludes": "任意の正半径にわたる半減比の単調性・一様包囲・極限の数値検証。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "保存した有限半径の変位と損失から分母の符号を確認し、絶対値の比と表示を再計算する。",
+      "outputs": [
+        "pairs"
+      ]
+    },
+    {
+      "id": "POSITION-CONVEXITY",
+      "section": "§8",
+      "inputs": {
+        "epsilon": "0",
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "p": {
+          "kind": "interval",
+          "lo": "2/5",
+          "hi": "3/5",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        }
+      },
+      "quantifiers": "固定した d の二成分と混合密度を共通移動して情報を比較する。",
+      "claim": "共通位置情報の混合凸性、成分情報との差、端点比較の適用域を特定する。",
+      "excludes": "[5]の刊行本文との重複・初出性。一般分布族への一意最適半間隔の移植。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "この入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "outputs": [
+        "component_I",
+        "jensen_fisher_gap",
+        "design_relation",
+        "equality_interior_weight",
+        "extra_steps"
+      ]
+    },
+    {
+      "id": "FIXED-WINDOW",
+      "section": "§2 (2.2), §3, §9 (9.1)–(9.3)",
+      "inputs": {
+        "epsilon": "0",
+        "d": {
+          "kind": "interval",
+          "lo": "0",
+          "hi": "2",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "tau"
+        },
+        "q": {
+          "kind": "interval",
+          "lo": "39/100",
+          "hi": "41/100",
+          "closed": [
+            true,
+            true
+          ],
+          "unit": "1"
+        },
+        "p": "p ∈ 𝒫。𝒫（旧記号 W）は基準 [2/5,3/5] または §3 の [q,1−q]。q は上記閉区間の無次元の重み下端。",
+        "state": "平坦1+1次元質量ゼロ自由実スカラー場。正エネルギー真空表現の規格化有限エネルギー核（左右応力の期待値が滑らかかつ絶対可積分）と平均の二次形式の閉包。慣性線上、真空正規順序、左右成分に同じ正規化窓。",
+        "scale": "τ>0"
+      },
+      "quantifiers": "各 𝒫 を選び、固定した (τ,d,p) ごとに規格化状態の下限を取る。保証値は max_{0≤d≤2} min_{p∈𝒫} inf_ω。",
+      "claim": "両窓の共通移動に対する位置情報を実時間に換算し、固定窓ごとの全密度・片成分の下限、合流時の下限、𝒫 に備えた設計の保証値を求める。",
+      "excludes": "単一最小化ベクトルの存在と、全窓を同時に近似する一つの状態列。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "この入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "outputs": [
+        "single_chirality",
+        "total",
+        "guaranteed",
+        "merged_total",
+        "approximating_sequence",
+        "weight_interval",
+        "physical_information"
+      ]
+    },
+    {
+      "id": "MIRROR-WINDOW",
+      "section": "§9 鏡映例",
+      "inputs": {
+        "epsilon": "0",
+        "tau": "1",
+        "d": "1",
+        "prepared_p": "2/5",
+        "measured_p": "3/5",
+        "t": "−1/2 ≤ t ≤ 1/2",
+        "cutoff": "R ≥ 1/2",
+        "state": "平坦1+1次元質量ゼロ自由実スカラー場。正エネルギー真空表現の規格化有限エネルギー核（左右応力の期待値が滑らかかつ絶対可積分）と平均の二次形式の閉包。慣性線上、真空正規順序、左右成分に同じ正規化窓。"
+      },
+      "quantifiers": "右重み2/5に合わせた各切断状態で、右重み3/5の窓を同じ固有時で片方向測定する。",
+      "claim": "同じ位置情報を持つ一対で、指定状態列を鏡映窓に流用したときの片側超過に正の下界を与える。",
+      "excludes": "任意の共通状態列の同時近似の可否。逆方向に作った列への自動的な同一視。",
+      "command": "python3 -B reader/entry.py numbers --tree . --out ../numbers-out",
+      "reproduces": "この入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "outputs": [
+        "I_g",
+        "I_h",
+        "origin_score_g",
+        "origin_score_h",
+        "residual_at_origin",
+        "score_gap_lower",
+        "one_sided_excess_lower"
+      ]
+    }
+  ]
+}

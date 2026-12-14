@@ -1,0 +1,28 @@
+{
+  "title": "A spacing benchmark for a pair of Cauchy windows",
+  "upload_type": "dataset",
+  "publication_date": "2026-12-16",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Takimoto, Tatsuhiko",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "How far apart should two Cauchy windows be to minimize the worst location Fisher information? The benchmark gives 24 problems and reference answers, including bounds for equal widths, changes in the allowed mass interval and small width differences. A Python reader generates four tables. The model concerns a common translation of the two windows. The explanatory text is in Japanese. The original data and text are licensed under CC BY 4.0. The Python code is licensed under Apache 2.0.",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Cauchy mixture",
+    "location Fisher information",
+    "minimax design",
+    "rational bounds",
+    "benchmark"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark/tree/v1.0.0",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}
