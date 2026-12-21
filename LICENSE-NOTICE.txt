@@ -1,0 +1,7 @@
+The original data, reference answers and accompanying text are licensed under
+Creative Commons Attribution 4.0 International (CC-BY-4.0.txt).
+The Python source and CI workflow are licensed under Apache 2.0 (Apache-2.0.txt).
+Copyright 2026 Tatsuhiko Takimoto.
+
+The bibliography identifies the sources for the mathematical background.
+The cited papers remain the work of their respective authors and are not bundled.
